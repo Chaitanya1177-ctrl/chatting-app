@@ -1,0 +1,192 @@
+
+
+
+
+
+
+<!-- 
+
+
+
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat Form</title>
+  <style>
+    #chat-box {
+      border: 1px solid #ccc;
+      padding: 10px;
+      height: 300px;
+      overflow-y: scroll;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Chatting App</h1>
+
+  <div id="chat-box"></div>
+
+  <form id="chat-form">
+    <label for="input">Message:</label>
+    <input type="text" id="input" name="message" autocomplete="off" required />
+    <button id="sendbtn" type="submit">Send</button>
+  </form>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+
+    const input = document.querySelector('#input');
+    const form = document.querySelector('#chat-form');
+    const chatBox = document.querySelector('#chat-box');
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const message = input.value.trim();
+      if (message) {
+        socket.emit('message', message);
+        input.value = '';
+      }
+    };
+
+    socket.on('message', (msg) => {
+      const msgElement = document.createElement('p');
+      msgElement.textContent = msg;
+      chatBox.appendChild(msgElement);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    });
+  </script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #chat-container {
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 500px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    #chat-box {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 10px;
+      height: 300px;
+      overflow-y: auto;
+      margin-bottom: 15px;
+      background-color: #fafafa;
+    }
+
+    .message {
+      padding: 8px;
+      margin-bottom: 6px;
+      border-radius: 4px;
+      background-color: #e1f5fe;
+      color: #333;
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>💬 Chat App</h1>
+
+  <div id="chat-container">
+    <div id="chat-box"></div>
+
+    <form id="chat-form">
+      <input type="text" id="input" name="message" autocomplete="off" required />
+      <button id="sendbtn" type="submit">Send</button>
+    </form>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+
+    const input = document.querySelector('#input');
+    const form = document.querySelector('#chat-form');
+    const chatBox = document.querySelector('#chat-box');
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const message = input.value.trim();
+      if (message) {
+        socket.emit('message', message);
+        input.value = '';
+      }
+    };
+
+    socket.on('message', (msg) => {
+      const msgElement = document.createElement('div');
+      msgElement.classList.add('message');
+      msgElement.textContent = msg;
+      chatBox.appendChild(msgElement);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    });
+  </script>
+</body>
+</html> 
+
+
+ 
